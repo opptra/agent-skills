@@ -22,6 +22,9 @@ Org-wide skills cover mockups, branding, and one-page dashboards. Engineering sk
 | `task-to-pr` | Delivers an agreed task through implementation, verification, review, and PR CI. |
 | `open-pr` | Opens or updates a PR for an existing change with its evidence and risk. |
 | `bug` | Reproduces an issue with a failing check, applies a minimal fix, and uses `task-to-pr` to verify and deliver it. |
+| `logging-standards` | Adds and verifies structured runtime logs for APIs, jobs, and workers. |
+| `testing-standards` | Designs and reviews test layers, coverage, fixtures, and affected-test selection. |
+| `ci-check-standards` | Designs and reviews CI triggers, merge gates, security, and runner cost. |
 | `add-skill` | A new team skill. Writes `opptra/skills/<name>/SKILL.md` and opens a pull request into `main`. |
 | `modify-skill` | A change to an existing team skill. Edits that skill from the developer's instructions and opens a pull request into `main`. |
 | `linear-continuity` | Shared reference read by the skills above before they create or update a Linear issue (supports `LOCAL-DRAFT` fallback while working locally offline). Do not run it on its own. |
