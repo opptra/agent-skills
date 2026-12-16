@@ -41,6 +41,21 @@ For example, verify that a workbook round-trip preserves your sheet names and es
 
 A paraphrase belongs in a live eval when it exposes a meaningful model error. A new grammar or authorization decision belongs in a deterministic check. Assert exact text when the text itself is a product or wire contract.
 
+## Organize and select affected tests
+
+1. **Make each feature runnable.** Use the repository’s existing test paths, named suites, or projects to group checks by feature. Add registered markers or tags when a group cuts across files. Use layer, cost, or cadence tags only when they change how a check runs, such as a smoke suite or a live-model eval. Keep related scenarios in readable, named cases and give each case fresh mutable state. Sharding distributes a selected suite across runners.
+2. **Run a focused suite first.** During development, run the relevant test file, group, or project through the repository’s native runner. For example, a Python project may run `python -m pytest tests/test_reports.py`, while a tagged browser suite may use `npx playwright test --grep @reports`. Use a marker or tag when the repository actually defines it.
+3. **Map changes to suites and their consumers.** For CI selection, diff against the PR base and use the repository’s dependency graph or a maintained path-to-suite map. Include dependents and their boundary checks, including cross-module and platform paths. Cover added, deleted, and renamed files. Map shared fixtures, schemas, migrations, lockfiles, and runner configuration to every suite they can affect. Run broader checks when the map, diff, or dependency impact is uncertain.
+4. **Validate the selector before relying on it.** Check expected selections for representative feature, shared, and unknown-path changes. Run the proposed selection alongside the full suite on the same revisions. Investigate any relevant failure that only the full suite catches. Track runtime and missed failures, and keep the full required checks on the revision eligible to merge. A detection heuristic such as Playwright’s `--only-changed` fits an early feedback run.
+
+| Change | Focused verification |
+| --- | --- |
+| Report formatting within one feature | Report formatting cases and the export contract that consumes their output. |
+| A shared authorization rule | The rule’s unit suite and the API, worker, and provider contracts that enforce it. |
+| A global test fixture, a runner configuration change, or an unmapped path | Broader verification covering all possible consumers. Use the full applicable suite when the impact is unknown. |
+
+[Repository-native focused runs](https://github.com/addyosmani/agent-skills/blob/main/skills/test-driven-development/SKILL.md#discover-the-stack-first) · [Feature and layer tags in Playwright](https://github.com/currents-dev/playwright-best-practices-skill/blob/main/playwright-best-practices/core/test-tags.md) · [Playwright change-based feedback](https://playwright.dev/docs/ci#fail-fast)
+
 ## Reduce runtime without losing evidence
 
 1. Profile slow suites and distinguish setup, test execution, teardown, and CI infrastructure time. Reuse immutable templates or caches, and keep separate mutable state. Prefer explicit synchronization or controlled clocks to real sleeps except where real process or timing behavior is the subject.
