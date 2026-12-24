@@ -12,8 +12,9 @@ At the start of every session, check whether the `agenticos` MCP server is conne
   Use this repo's name as the project name. Don't put the AgenticOS server address
   in any file in this repo, and don't create `.mcp.json`. When setup is done,
   replace this whole section with the connected version from the skill.
-- If it isn't connected, say once: "Opptra developers: connect AgenticOS using the
-  internal setup guide to save this project's memory." Then continue with the task.
+- If it isn't connected, say once: "Opptra developers: AgenticOS isn't connected, so
+  this project's memory won't be saved. To connect it, ask a maintainer of this repo."
+  Then continue with the task.
 
 Rules:
 - If the developer says no, continue and don't ask again this session.
